@@ -249,6 +249,56 @@ body.enter .app{animation:grow .38s cubic-bezier(.2,.8,.2,1)}
 .stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-direction:column;gap:10px;padding:12px 0 8px}
 .stick .qh,.stick .qtools{padding:0}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+
+/* --- maşın rejimi: iri toxunma sahələri --- */
+body.car .meta h1{font-size:clamp(26px,9.5vh,46px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;margin-bottom:6px}
+body.car .meta p{font-size:clamp(16px,4.8vh,26px)}
+body.car .meta{padding-inline:0 72px}
+body.car .metafav{width:60px;height:60px}
+body.car .metafav svg{width:34px;height:34px}
+body.car .ic{width:clamp(60px,19vh,92px);height:clamp(60px,19vh,92px)}
+body.car .ic svg{width:clamp(30px,10vh,48px);height:clamp(30px,10vh,48px)}
+body.car .ic.skip{width:clamp(72px,24vh,112px);height:clamp(72px,24vh,112px)}
+body.car .ic.skip svg{width:clamp(38px,12vh,58px);height:clamp(38px,12vh,58px)}
+body.car .ic.main{width:clamp(96px,33vh,150px);height:clamp(96px,33vh,150px)}
+body.car .ic.main svg{width:clamp(46px,16vh,72px);height:clamp(46px,16vh,72px)}
+body.car .ctrl{gap:4px}
+body.car .seek{gap:14px;font-size:clamp(14px,4.2vh,20px)}
+body.car .seek time{width:clamp(48px,14vh,66px)}
+body.car input[type=range]{height:52px}
+body.car input[type=range]::-webkit-slider-runnable-track{height:9px;border-radius:9px}
+body.car input[type=range]::-moz-range-track,body.car input[type=range]::-moz-range-progress{height:9px;border-radius:9px}
+body.car input[type=range]::-webkit-slider-thumb{width:32px;height:32px;margin-top:-11.5px}
+body.car input[type=range]::-moz-range-thumb{width:32px;height:32px}
+body.car .carbar{gap:12px}
+body.car .carbar .circ{width:60px;height:60px}
+body.car .carbar .circ svg{width:28px;height:28px}
+body.car .carbar .pillb{width:auto;min-width:60px;padding:0 20px;font-size:17px}
+
+/* --- maşın rejimi: yuxarı düymələrə yer ayır --- */
+@media (orientation:landscape){
+  body.car .app{grid-template-rows:clamp(58px,17vh,76px) auto auto auto 1fr;row-gap:2.2vh}
+  body.car .meta{grid-row:2}
+  body.car .meta h1{font-size:clamp(24px,8vh,42px)}
+  body.car .meta p{font-size:clamp(15px,4.6vh,24px)}
+  body.car .ic.main{width:clamp(88px,28vh,136px);height:clamp(88px,28vh,136px)}
+  body.car .ic.skip{width:clamp(68px,21vh,100px);height:clamp(68px,21vh,100px)}
+  body.car input[type=range]{height:46px}
+  body.car .carbar .circ{width:56px;height:56px}
+  body.car .carbar .pillb{min-width:56px}
+}
+
+@media (orientation:landscape){
+  body.car .ic{width:clamp(46px,14vh,64px);height:clamp(46px,14vh,64px)}
+  body.car .ic svg{width:clamp(26px,8vh,36px);height:clamp(26px,8vh,36px)}
+  body.car .ic.skip{width:clamp(62px,19vh,90px);height:clamp(62px,19vh,90px)}
+  body.car .ic.skip svg{width:clamp(34px,10.5vh,50px);height:clamp(34px,10.5vh,50px)}
+  body.car .ic.main{width:clamp(84px,26vh,124px);height:clamp(84px,26vh,124px)}
+  body.car .ic.main svg{width:clamp(42px,13vh,62px);height:clamp(42px,13vh,62px)}
+}
+body.car .carbar .pillb{padding:0 14px;gap:8px}
+body.car .carbar .pillb svg{flex:none;width:26px;height:26px}
+body.car .carbar .circ.pillb{width:auto;min-width:56px;padding:0 16px;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
 
@@ -506,11 +556,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       var g=x.createLinearGradient(0,0,512,512);
       g.addColorStop(0,'hsl('+h+',70%,52%)');g.addColorStop(1,'hsl('+((h+50)%360)+',75%,34%)');
       x.fillStyle=g;x.fillRect(0,0,512,512);
-      x.strokeStyle='rgba(255,255,255,.10)';x.lineWidth=2;
-      for(var r=90;r<400;r+=26){x.beginPath();x.arc(256,256,r,0,Math.PI*2);x.stroke()}
-      x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.arc(256,256,120,0,Math.PI*2);x.fill();
-      x.fillStyle='#fff';x.font='700 150px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
-      x.fillText(t.title.charAt(0).toUpperCase(),256,262);
+      var rg=x.createRadialGradient(150,120,20,256,256,420);
+      rg.addColorStop(0,'rgba(255,255,255,.28)');rg.addColorStop(1,'rgba(255,255,255,0)');
+      x.fillStyle=rg;x.fillRect(0,0,512,512);
+      x.fillStyle='#fff';x.font='800 360px system-ui,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';
+      x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=28;x.shadowOffsetY=10;
+      x.fillText(t.title.charAt(0).toUpperCase(),256,282);
       t._art=c.toDataURL('image/jpeg',0.85);
     }catch(e){t._art=''}
     return t._art;

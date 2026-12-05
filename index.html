@@ -231,26 +231,24 @@ body.car .meta{padding-inline:0 52px}
 body.car .mini{display:none}
 
 /* --- siyahı ayrıca səhifə kimi --- */
-.lhead{display:none;align-items:center;gap:12px}
+.lhead{display:flex;align-items:center;gap:12px}
 .lhead h2{flex:1;margin:0;font-family:var(--font-display);font-size:20px;font-weight:600}
-.openlist{display:flex;align-items:center;gap:10px;width:100%;background:var(--surface);border-radius:20px;padding:16px 18px;font-weight:600;text-align:left}
-.openlist span{flex:1}
-.openlist small{color:var(--muted);font-weight:500;font-size:14px}
-.openlist svg{width:22px;height:22px;fill:currentColor;color:var(--muted)}
-body.view-list .lhead{display:flex}
-body.view-list .top,body.view-list .stage,body.view-list .meta,body.view-list .seekwrap,body.view-list .ctrl,body.view-list .openlist,body.view-list .eq{display:none}
-body:not(.view-list) .queue{display:none}
-body.car .openlist{display:none}
+body:not(.view-player) .top,body:not(.view-player) .stage,body:not(.view-player) .meta,body:not(.view-player) .seekwrap,body:not(.view-player) .ctrl,body:not(.view-player) .eq{display:none}
+body.view-player .queue,body.view-player .lhead{display:none}
+.topl{display:flex;align-items:center;gap:10px}
+@keyframes grow{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
+body.enter .app{animation:grow .38s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){body.enter .app{animation:none}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
 
 </head>
 <body>
 <div class="app">
-  <div class="lhead"><button class="circ" id="lback" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><h2>Mahnı siyahısı</h2><button class="circ" id="lAdd" aria-label="Mahnı əlavə et"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg></button></div>
+  <div class="lhead"><h2>Melodiya</h2><button class="circ" id="lAdd" aria-label="Mahnı əlavə et"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg></button></div>
   <div class="top">
-    <div class="brand">Melodiya</div>
-    <div class="topr"><button class="circ" id="carBtn" aria-label="Maşın rejimi"><svg viewBox="0 0 24 24"><path d="M18.9 6a2 2 0 00-1.9-1.4H7A2 2 0 005.1 6L3 12v8a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-8l-2.1-6zM7 6.5h10l1.4 4H5.6L7 6.5zM7.5 16A1.5 1.5 0 116 14.5 1.5 1.5 0 017.500 16zm9 0a1.5 1.5 0 111.500-1.500A1.500 1.500 0 0116.500 16z"/></svg></button><button class="add" id="addBtn">+ Mahnı əlavə et</button></div>
+    <div class="topl"><button class="circ" id="collapse" aria-label="Siyahıya qayıt"><svg viewBox="0 0 24 24"><path d="M7.4 8.6L12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button><div class="brand">Melodiya</div></div>
+    <div class="topr"><button class="circ" id="carBtn" aria-label="Maşın rejimi"><svg viewBox="0 0 24 24"><path d="M18.9 6a2 2 0 00-1.9-1.4H7A2 2 0 005.1 6L3 12v8a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-8l-2.1-6zM7 6.5h10l1.4 4H5.6L7 6.5zM7.5 16A1.5 1.5 0 116 14.5 1.5 1.5 0 017.500 16zm9 0a1.5 1.5 0 111.500-1.500A1.500 1.500 0 0116.500 16z"/></svg></button></div>
   </div>
   <input type="file" id="file" accept="audio/*" multiple hidden>
 
@@ -277,8 +275,6 @@ body.car .openlist{display:none}
     <button class="ic" id="rep" aria-label="Təkrar"><svg viewBox="0 0 24 24" id="repI"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
   </div>
 
-
-  <button class="openlist" id="openList"><svg viewBox="0 0 24 24" style="color:var(--accent)"><path d="M4 6h12v2H4zm0 5h12v2H4zm0 5h8v2H4zm13-5.5V16.200a3 3 0 11-2-2.800V9.500l6-1.500v6.200a3 3 0 11-2-2.800V9.600z"/></svg><span>Mahnı siyahısı</span><small id="oCount">0</small><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6-1.400-1.400L12.200 12 7.600 7.400z"/></svg></button>
 
   <details class="eq" id="eqBox">
     <summary><span>Ekvalayzer</span><small id="eqName">Normal</small></summary>
@@ -333,14 +329,14 @@ body.car .openlist{display:none}
 
   function setRange(el){el.style.setProperty('--p',(el.value-el.min)/(el.max-el.min)*100+'%')}
 
-  var tab='all',edit=false,favs={},listView=false;
+  var tab='all',edit=false,favs={},playerView=false;
   try{(JSON.parse(read0('melodiya.fav')||'[]')||[]).forEach(function(i){favs[i]=1})}catch(e){}
   function read0(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function saveFavs(){try{localStorage.setItem('melodiya.fav',JSON.stringify(Object.keys(favs).map(Number)))}catch(e){}}
   function favCount(){return tracks.filter(function(t){return favs[t.id]}).length}
   function render(){
     var l=$('list');
-    $('cAll').textContent=tracks.length;$('oCount').textContent=tracks.length;$('cFav').textContent=favCount();
+    $('cAll').textContent=tracks.length;$('cFav').textContent=favCount();
     Array.prototype.forEach.call($('tabs').children,function(b){b.classList.toggle('on',b.dataset.tab===tab)});
     $('queue').classList.toggle('edit',edit);
     $('qEdit').textContent=edit?'Hazır':'Düzəlt';
@@ -367,7 +363,7 @@ body.car .openlist{display:none}
     if(d){removeAt(+d.dataset.d);return}
     var f=e.target.closest('.favb');
     if(f){toggleFav(tracks[+f.dataset.f]);return}
-    var b=e.target.closest('.rowmain');if(b)load(+b.dataset.i,true)});
+    var b=e.target.closest('.rowmain');if(b){load(+b.dataset.i,true);openPlayer()}});
   function toggleFav(t){if(!t)return;if(favs[t.id])delete favs[t.id];else favs[t.id]=1;saveFavs();render()}
   $('favNow').onclick=function(){if(idx>=0)toggleFav(tracks[idx])};
   function updateFavNow(){var t=idx>=0?tracks[idx]:null;$('favNow').hidden=!t;$('favNow').setAttribute('aria-pressed',t&&favs[t.id]?'true':'false')}
@@ -444,7 +440,7 @@ body.car .openlist{display:none}
     load(order[n],true);
   }
 
-  $('addBtn').onclick=function(){$('file').click()};
+  
   $('file').addEventListener('change',function(e){
     var files=Array.prototype.slice.call(e.target.files||[]);
     e.target.value='';
@@ -678,29 +674,33 @@ body.car .openlist{display:none}
   var RING=125.7;
   function updateMini(){
     var t=idx>=0?tracks[idx]:null;
-    var show=!!t&&listView&&!document.body.classList.contains('car');
+    var show=!!t&&!playerView&&!document.body.classList.contains('car');
     $('mini').hidden=!show;
     if(t){$('mTitle').textContent=t.title;$('mSub').textContent=t.artist;$('mThumb').textContent=t.title.charAt(0).toUpperCase();$('mThumb').style.setProperty('--artbg',grad(t.title))}
     $('mRep').classList.toggle('on',repeat>0);
   }
   $('mPlay').onclick=function(){$('play').click()};
   $('mRep').onclick=function(){$('rep').click();updateMini()};
-  $('mText').onclick=function(){closeList()};
-  $('mThumb').onclick=function(){closeList()};
-  function showList(on){listView=on;document.body.classList.toggle('view-list',on);window.scrollTo(0,0);render()}
-  function openList(){
-    if(listView)return;
-    try{history.pushState({l:1},'','#siyahi')}catch(e){}
-    showList(true);
+  $('mText').onclick=function(){openPlayer()};
+  $('mThumb').onclick=function(){openPlayer()};
+  function showPlayer(on){
+    playerView=on;
+    document.body.classList.toggle('view-player',on);
+    if(on){document.body.classList.add('enter');setTimeout(function(){document.body.classList.remove('enter')},450)}
+    window.scrollTo(0,0);render();
   }
-  function closeList(){
-    if(!listView)return;
-    if(history.state&&history.state.l){history.back()}else{showList(false)}
+  function openPlayer(){
+    if(playerView)return;
+    try{history.pushState({p:1},'','#player')}catch(e){}
+    showPlayer(true);
   }
-  window.addEventListener('popstate',function(){showList(location.hash==='#siyahi')});
-  if(location.hash==='#siyahi'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-  $('openList').onclick=openList;
-  $('lback').onclick=closeList;
+  function closePlayer(){
+    if(!playerView)return;
+    if(history.state&&history.state.p){history.back()}else{showPlayer(false)}
+  }
+  window.addEventListener('popstate',function(){showPlayer(location.hash==='#player')});
+  if(location.hash==='#player'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  $('collapse').onclick=closePlayer;
   $('lAdd').onclick=function(){$('file').click()};
   audio.addEventListener('play',function(){document.body.classList.add('pl');$('mIco').innerHTML='<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'});
   audio.addEventListener('pause',function(){document.body.classList.remove('pl');$('mIco').innerHTML='<path d="M8 5v14l11-7z"/>'});

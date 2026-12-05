@@ -139,6 +139,35 @@ body.car .carx{display:grid;position:fixed;z-index:5;top:max(10px,env(safe-area-
   body.car .seekwrap{grid-column:1;grid-row:3}
   body.car .ctrl{grid-column:1;grid-row:4}
 }
+
+/* --- rəng temaları --- */
+:root[data-accent="blue"]{--accent:#3b8cff;--accent-fg:#ffffff;--glow:rgba(59,140,255,.30)}
+:root[data-accent="teal"]{--accent:#12a5b5;--accent-fg:#ffffff;--glow:rgba(18,165,181,.30)}
+:root[data-accent="green"]{--accent:#22a860;--accent-fg:#ffffff;--glow:rgba(34,168,96,.30)}
+:root[data-accent="orange"]{--accent:#f07a1a;--accent-fg:#ffffff;--glow:rgba(240,122,26,.30)}
+:root[data-accent="red"]{--accent:#e5484d;--accent-fg:#ffffff;--glow:rgba(229,72,77,.30)}
+:root[data-accent="pink"]{--accent:#e93d8f;--accent-fg:#ffffff;--glow:rgba(233,61,143,.30)}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;padding:2px 0 14px}
+.sw{width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.sw[aria-pressed="true"]{outline:3px solid var(--fg);outline-offset:3px}
+.lbl{font-size:12px;color:var(--muted);padding:2px 0 8px}
+.tstat{font-size:13px;color:var(--muted);padding:2px 0 14px;font-variant-numeric:tabular-nums}
+/* --- fırlanan vinil disk (hər rejimdə) --- */
+.stage{margin-top:6px}
+.art{border-radius:50%;overflow:visible;background:repeating-radial-gradient(circle at 50% 50%,#0c0b14 0 2px,#181621 2px 4px);box-shadow:0 0 0 5px rgba(255,255,255,.06),0 28px 60px -18px var(--glow),0 20px 40px -16px #000}
+.art span{width:38%;aspect-ratio:1;border-radius:50%;background:var(--artbg,var(--accent));display:grid;place-items:center;font-size:clamp(26px,9vh,64px);box-shadow:0 0 0 6px #0c0b14;text-shadow:none}
+.art.playing{animation:spin 7s linear infinite}
+.art.playing::after{display:none}
+.art::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,255,255,.07),transparent 18%,transparent 50%,rgba(255,255,255,.07) 68%,transparent 86%)}
+@media (prefers-reduced-motion:reduce){.art.playing{animation:none}}
+.arm{display:block;position:absolute;top:-1%;right:7%;width:clamp(5px,1.3vh,9px);height:58%;border-radius:9px;background:linear-gradient(90deg,#fff,#cfc9ee);transform-origin:50% 4px;transform:rotate(-26deg);transition:transform .7s ease;pointer-events:none;z-index:2}
+.arm::before{content:"";position:absolute;top:-10px;left:50%;width:clamp(18px,5vh,30px);aspect-ratio:1;border-radius:50%;background:#e7e3fa;transform:translateX(-50%);box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.arm::after{content:"";position:absolute;bottom:-12px;left:-3px;width:clamp(12px,3vh,18px);height:clamp(18px,5vh,28px);border-radius:5px;background:#fff}
+.stage.playing .arm{transform:rotate(-5deg)}
+/* --- maşın paneli --- */
+.carbar{display:none}
+body.car .carbar{display:flex;gap:8px;position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px))}
+.pillb{width:auto;min-width:42px;padding:0 14px;border-radius:999px;gap:6px;display:flex;align-items:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
 
@@ -186,6 +215,21 @@ body.car .carx{display:grid;position:fixed;z-index:5;top:max(10px,env(safe-area-
     <div class="eqnote">Səs effekti ilk dəfə seçiləndə işə düşür. Normal rejimdə səs olduğu kimi oxunur.</div>
   </details>
 
+
+  <details class="eq" id="lookBox">
+    <summary><span>Görünüş</span><small id="lookName">Bənövşəyi</small></summary>
+    <div class="lbl">Rəng</div>
+    <div class="swatches" id="swatches"></div>
+    <div class="lbl">Fon</div>
+    <div class="chips" id="modes"></div>
+  </details>
+
+  <details class="eq" id="timerBox">
+    <summary><span>Yuxu taymeri</span><small id="timerName">Söndürülüb</small></summary>
+    <div class="chips" id="tchips"></div>
+    <div class="tstat" id="tstat">Vaxt bitəndə səs yavaşca azalır, musiqi dayanır və maşın rejimi bağlanır.</div>
+  </details>
+
   <div class="queue">
     <div class="qh"><span id="count">0 mahnı</span><button id="clear" hidden>Hamısını sil</button></div>
     <div class="qtools"><input type="search" id="q" placeholder="Mahnı axtar" aria-label="Mahnı axtar"><select id="sort" aria-label="Sıralama"><option value="new">Ən yeni əlavə</option><option value="old">Ən köhnə əlavə</option><option value="az">A → Z</option><option value="za">Z → A</option></select></div>
@@ -193,7 +237,7 @@ body.car .carx{display:grid;position:fixed;z-index:5;top:max(10px,env(safe-area-
   </div>
 </div>
 
-<button class="circ carx" id="carx" aria-label="Maşın rejimindən çıx"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.600 6.400 5 5 6.400 10.600 12 5 17.600 6.400 19 12 13.400 17.600 19 19 17.600 13.400 12z"/></svg></button>
+<div class="carbar"><button class="circ pillb" id="carSleep" aria-label="Yuxu taymeri"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg><span id="carSleepT"></span></button><button class="circ" id="carx" aria-label="Maşın rejimindən çıx"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button></div>
 <audio id="audio" preload="metadata"></audio>
 
 <script>
@@ -440,9 +484,60 @@ body.car .carx{display:grid;position:fixed;z-index:5;top:max(10px,env(safe-area-
     if(ac&&ac.state==='suspended')ac.resume().catch(function(){});
   });
 
+
+  // ---- Görünüş (rəng + fon) ----
+  var ACC=[{id:'violet',n:'Bənövşəyi',c:'#8f77ff'},{id:'blue',n:'Mavi',c:'#3b8cff'},{id:'teal',n:'Firuzəyi',c:'#12a5b5'},{id:'green',n:'Yaşıl',c:'#22a860'},{id:'orange',n:'Narıncı',c:'#f07a1a'},{id:'red',n:'Qırmızı',c:'#e5484d'},{id:'pink',n:'Çəhrayı',c:'#e93d8f'}];
+  var MODES=[{id:'auto',n:'Avtomatik'},{id:'light',n:'Açıq'},{id:'dark',n:'Tünd'}];
+  var accent=read('melodiya.accent')||'violet', mode=read('melodiya.mode')||'auto';
+  function applyLook(){
+    var r=document.documentElement;
+    if(accent==='violet')r.removeAttribute('data-accent');else r.setAttribute('data-accent',accent);
+    if(mode==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',mode);
+    var nm='';ACC.forEach(function(a){if(a.id===accent)nm=a.n});
+    $('lookName').textContent=nm;
+    Array.prototype.forEach.call($('swatches').children,function(b){b.setAttribute('aria-pressed',b.dataset.a===accent?'true':'false')});
+    MODES.forEach(function(m){$('mode_'+m.id).classList.toggle('on',m.id===mode)});
+  }
+  $('swatches').innerHTML=ACC.map(function(a){return '<button class="sw" data-a="'+a.id+'" style="--c:'+a.c+'" aria-label="'+a.n+'"></button>'}).join('');
+  $('modes').innerHTML=MODES.map(function(m){return '<button class="chip" id="mode_'+m.id+'" data-m="'+m.id+'">'+m.n+'</button>'}).join('');
+  $('swatches').addEventListener('click',function(e){var b=e.target.closest('.sw');if(!b)return;accent=b.dataset.a;save('melodiya.accent',accent);applyLook()});
+  $('modes').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;mode=b.dataset.m;save('melodiya.mode',mode);applyLook()});
+  applyLook();
+
+  // ---- Yuxu taymeri ----
+  var T_OPTS=[0,15,30,45,60,90],tEnd=0,tInt=null,tMin=0;
+  $('tchips').innerHTML=T_OPTS.map(function(m){return '<button class="chip" id="tm_'+m+'" data-t="'+m+'">'+(m?m+' dəq':'Söndür')+'</button>'}).join('');
+  function fmtLeft(ms){var t=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(t/60),s=t%60;return m+':'+(s<10?'0':'')+s}
+  function timerUI(){
+    T_OPTS.forEach(function(m){var c=$('tm_'+m);if(c)c.classList.toggle('on',m===tMin)});
+    if(tEnd){var l=fmtLeft(tEnd-Date.now());$('timerName').textContent='Qalan '+l;$('tstat').textContent='Musiqi '+l+' sonra dayanacaq.';$('carSleepT').textContent=l}
+    else{$('timerName').textContent='Söndürülüb';$('tstat').textContent='Vaxt bitəndə səs yavaşca azalır, musiqi dayanır və maşın rejimi bağlanır.';$('carSleepT').textContent=''}
+  }
+  function setTimer(min){
+    if(tInt){clearInterval(tInt);tInt=null}
+    tMin=min;tEnd=min?Date.now()+min*60000:0;
+    if(min)tInt=setInterval(tick,1000);
+    timerUI();
+  }
+  function tick(){
+    if(tEnd&&Date.now()>=tEnd){clearInterval(tInt);tInt=null;tEnd=0;tMin=0;timerUI();endSleep();return}
+    timerUI();
+  }
+  function endSleep(){
+    var v=audio.volume,i=0,n=15;
+    var f=setInterval(function(){
+      i++;audio.volume=Math.max(0,v*(1-i/n));
+      if(i>=n){clearInterval(f);audio.pause();audio.volume=v;if(document.body.classList.contains('car'))setCar(false)}
+    },200);
+  }
+  $('tchips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(c)setTimer(+c.dataset.t)});
+  $('carSleep').onclick=function(){var o=[0,15,30,60,90],k=o.indexOf(tMin);setTimer(o[(k+1)%o.length])};
+  document.addEventListener('visibilitychange',function(){if(tEnd&&Date.now()>=tEnd)tick()});
+  timerUI();
+
   // ---- Maşın rejimi ----
   var wl=null;
-  function reWake(){try{if(document.body.classList.contains('car')&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}catch(e){}}
+  function reWake(){try{if(document.body.classList.contains('car')&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){if(wl===l){wl=null;reWake()}})}).catch(function(){})}catch(e){}}
   function setCar(on){
     document.body.classList.toggle('car',on);
     try{
@@ -453,7 +548,7 @@ body.car .carx{display:grid;position:fixed;z-index:5;top:max(10px,env(safe-area-
       }else{
         if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
         if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();
-        if(wl){wl.release();wl=null}
+        if(wl){var w0=wl;wl=null;w0.release()}
       }
     }catch(e){}
   }

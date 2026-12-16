@@ -369,9 +369,7 @@ body.view-player:not(.car) .ic.main svg{width:clamp(40px,12vw,50px);height:clamp
 
   <details class="eq" id="lookBox">
     <summary><span>Görünüş</span><small id="lookName">Bənövşəyi</small></summary>
-    <div class="lbl">Rəng</div>
-    <div class="swatches" id="swatches"></div>
-    <div class="lbl">Fon</div>
+    <div class="lbl">Görünüş rejimi</div>
     <div class="chips" id="modes"></div>
   </details>
 
@@ -419,7 +417,13 @@ body.view-player:not(.car) .ic.main svg{width:clamp(40px,12vw,50px);height:clamp
     ['#3978b9','#10121e','#1b2032','#282d45','#f0f2ff','#a1a8c2','#383e59','rgba(57,120,185,.27)']
   ];
   function applyTrackPalette(name){
-    var p=trackPalettes[hue(name)%trackPalettes.length],r=document.documentElement;
+    var r=document.documentElement;
+    if(mode==='light'){
+      ['--accent','--bg','--surface','--surface2','--fg','--muted','--line','--glow'].forEach(function(k){r.style.removeProperty(k)});
+      r.style.colorScheme='light';
+      return;
+    }
+    var p=trackPalettes[hue(name)%trackPalettes.length];
     ['--accent','--bg','--surface','--surface2','--fg','--muted','--line','--glow'].forEach(function(k,i){r.style.setProperty(k,p[i])});
     r.style.setProperty('--accent-fg','#ffffff');
     r.style.colorScheme='dark';
@@ -722,22 +726,21 @@ body.view-player:not(.car) .ic.main svg{width:clamp(40px,12vw,50px);height:clamp
   });
 
 
-  // ---- Görünüş (rəng + fon) ----
-  var ACC=[{id:'violet',n:'Bənövşəyi',c:'#8f77ff'},{id:'blue',n:'Mavi',c:'#3b8cff'},{id:'teal',n:'Firuzəyi',c:'#12a5b5'},{id:'green',n:'Yaşıl',c:'#22a860'},{id:'orange',n:'Narıncı',c:'#f07a1a'},{id:'red',n:'Qırmızı',c:'#e5484d'},{id:'pink',n:'Çəhrayı',c:'#e93d8f'}];
-  var MODES=[{id:'auto',n:'Avtomatik'},{id:'light',n:'Açıq'},{id:'dark',n:'Tünd'}];
-  var accent=read('melodiya.accent')||'violet', mode=read('melodiya.mode')||'auto';
+  // ---- Görünüş rejimi ----
+  var MODES=[{id:'light',n:'İşıqlı'},{id:'dark',n:'Qaranlıq'}];
+  var mode=read('melodiya.mode')||'dark';
+  if(mode!=='light'&&mode!=='dark')mode='dark';
   function applyLook(){
     var r=document.documentElement;
-    if(accent==='violet')r.removeAttribute('data-accent');else r.setAttribute('data-accent',accent);
-    if(mode==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',mode);
-    var nm='';ACC.forEach(function(a){if(a.id===accent)nm=a.n});
-    $('lookName').textContent=nm;
-    Array.prototype.forEach.call($('swatches').children,function(b){b.setAttribute('aria-pressed',b.dataset.a===accent?'true':'false')});
+    r.setAttribute('data-theme',mode);
+    $('lookName').textContent=mode==='light'?'İşıqlı':'Qaranlıq';
+    if(mode==='light'){
+      ['--accent','--bg','--surface','--surface2','--fg','--muted','--line','--glow'].forEach(function(k){r.style.removeProperty(k)});
+      r.style.colorScheme='light';
+    }
     MODES.forEach(function(m){$('mode_'+m.id).classList.toggle('on',m.id===mode)});
   }
-  $('swatches').innerHTML=ACC.map(function(a){return '<button class="sw" data-a="'+a.id+'" style="--c:'+a.c+'" aria-label="'+a.n+'"></button>'}).join('');
   $('modes').innerHTML=MODES.map(function(m){return '<button class="chip" id="mode_'+m.id+'" data-m="'+m.id+'">'+m.n+'</button>'}).join('');
-  $('swatches').addEventListener('click',function(e){var b=e.target.closest('.sw');if(!b)return;accent=b.dataset.a;save('melodiya.accent',accent);applyLook()});
   $('modes').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;mode=b.dataset.m;save('melodiya.mode',mode);applyLook()});
   applyLook();
 

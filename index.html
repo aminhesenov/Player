@@ -408,6 +408,22 @@ body.view-player:not(.car) .ic.main svg{width:clamp(40px,12vw,50px);height:clamp
 
   function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
   function grad(s){var h=hue(s);return 'linear-gradient(135deg,hsl('+h+',70%,52%),hsl('+((h+50)%360)+',75%,38%))'}
+  // Hər yeni mahnı üçün fərqli, tünd rəng palitrası.
+  var trackPalettes=[
+    ['#8b5cf6','#100d1c','#1c1730','#292044','#f3efff','#a49abf','#393052','rgba(139,92,246,.28)'],
+    ['#2586d8','#0b1420','#132438','#1b3149','#edf6ff','#91a9c2','#29435d','rgba(37,134,216,.28)'],
+    ['#0faaa0','#0b191a','#122829','#1a3938','#eafffc','#91b9b4','#294746','rgba(15,170,160,.26)'],
+    ['#c07835','#1b120d','#2a1c13','#3a281b','#fff3e6','#c0a48a','#4b3526','rgba(192,120,53,.25)'],
+    ['#c34d68','#1b0e16','#2b1522','#3b1d2e','#fff0f5','#c49aaa','#512b40','rgba(195,77,104,.27)'],
+    ['#648b54','#10180f','#1b2818','#273822','#f1faeb','#a4b99a','#394d32','rgba(100,139,84,.27)'],
+    ['#3978b9','#10121e','#1b2032','#282d45','#f0f2ff','#a1a8c2','#383e59','rgba(57,120,185,.27)']
+  ];
+  function applyTrackPalette(name){
+    var p=trackPalettes[hue(name)%trackPalettes.length],r=document.documentElement;
+    ['--accent','--bg','--surface','--surface2','--fg','--muted','--line','--glow'].forEach(function(k,i){r.style.setProperty(k,p[i])});
+    r.style.setProperty('--accent-fg','#ffffff');
+    r.style.colorScheme='dark';
+  }
   function fmt(t){if(!isFinite(t))return '0:00';var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s}
   function clean(n){return n.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ').trim()}
   function split(n){var p=clean(n).split(' - ');return p.length>1?{artist:p[0].trim(),title:p.slice(1).join(' - ').trim()}:{artist:'Naməlum ifaçı',title:clean(n)}}
@@ -508,7 +524,7 @@ body.view-player:not(.car) .ic.main svg{width:clamp(40px,12vw,50px);height:clamp
 
   function load(i,play){
     if(i<0||i>=tracks.length)return;
-    idx=i;var t=tracks[i];save('melodiya.last',String(t.id));
+    idx=i;var t=tracks[i];applyTrackPalette(t.title);save('melodiya.last',String(t.id));
     audio.src=t.url;
     $('title').textContent=t.title;$('sub').textContent=t.artist;
     $('art').style.setProperty('--artbg',grad(t.title));$('artL').textContent=t.title.charAt(0).toUpperCase();

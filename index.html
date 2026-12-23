@@ -248,7 +248,8 @@ body.enter .app{animation:grow .38s cubic-bezier(.2,.8,.2,1)}
 .tip[hidden]{display:none}
 
 /* --- yuxarı hissə yapışqan --- */
-.stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-direction:column;gap:10px;padding:12px 0 8px}
+.stick{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-direction:column;gap:10px;margin-inline:calc(50% - 50vw);padding:calc(env(safe-area-inset-top,0px) + 16px) calc(50vw - 50%) 8px}
+body:not(.view-player):not(.view-settings):not(.car){padding-top:0}
 .stick .qh,.stick .qtools{padding:0}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 
@@ -326,11 +327,13 @@ body.view-player:not(.car) .ic.main svg{width:clamp(40px,12vw,50px);height:clamp
 /* --- mahnıya görə dəyişən rəng --- */
 @property --accent{syntax:"<color>";inherits:true;initial-value:#8f77ff}
 :root{transition:--accent 1s ease}
-html[data-dyn]{background:
+/* Fon bir dəfə təyin olunur: səhifə, yapışqan başlıq və üst zolaq eyni şəkli çəkir */
+html[data-dyn]{--page-img:
   radial-gradient(120% 55% at 50% -8%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 72%),
-  radial-gradient(90% 45% at 100% 105%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 72%),
-  var(--bg);background-attachment:fixed}
+  radial-gradient(90% 45% at 100% 105%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 72%)}
 html[data-dyn] body{background:transparent}
+html[data-dyn] body::after{content:"";position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:var(--page-img) 0 0/100% 100% no-repeat var(--bg)}
+html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);background-image:var(--page-img);background-repeat:no-repeat;background-size:100vw 100vh;background-size:100vw 100lvh}
 :root[data-dyn]{--glow:color-mix(in srgb,var(--accent) 42%,transparent)}
 @media (prefers-reduced-motion:reduce){:root{transition:none}}
 </style>
@@ -726,11 +729,19 @@ html[data-dyn] body{background:transparent}
   function isDark(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':!!(darkMQ&&darkMQ.matches)}
   function applyDyn(){
     var r=document.documentElement;
-    if(accent!=='auto'){r.removeAttribute('data-dyn');r.style.removeProperty('--accent');r.style.removeProperty('--accent-fg');return}
+    if(accent!=='auto'){r.removeAttribute('data-dyn');r.style.removeProperty('--accent');r.style.removeProperty('--accent-fg');setBar(null);return}
     var h=idx>=0&&tracks[idx]?(hue(tracks[idx].title)+25)%360:262,d=isDark();
     r.setAttribute('data-dyn','1');
     r.style.setProperty('--accent',d?'hsl('+h+',85%,68%)':'hsl('+h+',75%,42%)');
     r.style.setProperty('--accent-fg',d?'#0f0d1a':'#ffffff');
+    setBar(d?hslRgb(h,.85,.68):hslRgb(h,.75,.42));
+  }
+  // Status paneli (theme-color) fonun yuxarı rənginə uyğunlaşır
+  function hslRgb(h,s,l){var a=s*Math.min(l,1-l);return [0,8,4].map(function(n){var k=(n+h/30)%12;return 255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))})}
+  function setBar(c){
+    var bg=isDark()?[15,13,26]:[244,242,251];
+    var v=bg.map(function(b,i){return Math.round(c?b+(c[i]-b)*.24:b)});
+    document.querySelector('meta[name="theme-color"]').setAttribute('content','#'+v.map(function(n){return (n<16?'0':'')+n.toString(16)}).join(''));
   }
   if(darkMQ){var cb=function(){applyDyn()};if(darkMQ.addEventListener)darkMQ.addEventListener('change',cb);else if(darkMQ.addListener)darkMQ.addListener(cb)}
   function applyLook(){

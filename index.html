@@ -322,6 +322,17 @@ body.view-player:not(.car) .ic.skip{width:clamp(56px,17vw,72px);height:clamp(56p
 body.view-player:not(.car) .ic.skip svg{width:clamp(32px,9.5vw,40px);height:clamp(32px,9.5vw,40px)}
 body.view-player:not(.car) .ic.main{width:clamp(80px,24vw,98px);height:clamp(80px,24vw,98px)}
 body.view-player:not(.car) .ic.main svg{width:clamp(40px,12vw,50px);height:clamp(40px,12vw,50px)}
+
+/* --- mahnıya görə dəyişən rəng --- */
+@property --accent{syntax:"<color>";inherits:true;initial-value:#8f77ff}
+:root{transition:--accent 1s ease}
+html[data-dyn]{background:
+  radial-gradient(120% 55% at 50% -8%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 72%),
+  radial-gradient(90% 45% at 100% 105%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 72%),
+  var(--bg);background-attachment:fixed}
+html[data-dyn] body{background:transparent}
+:root[data-dyn]{--glow:color-mix(in srgb,var(--accent) 42%,transparent)}
+@media (prefers-reduced-motion:reduce){:root{transition:none}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
 
@@ -515,6 +526,7 @@ body.view-player:not(.car) .ic.main svg{width:clamp(40px,12vw,50px);height:clamp
     if(play)audio.play().catch(function(){});
     render();
     setMeta(t);
+    applyDyn();
   }
 
   function step(d){
@@ -707,21 +719,33 @@ body.view-player:not(.car) .ic.main svg{width:clamp(40px,12vw,50px);height:clamp
 
 
   // ---- Görünüş (rəng + fon) ----
-  var ACC=[{id:'violet',n:'Bənövşəyi',c:'#8f77ff'},{id:'blue',n:'Mavi',c:'#3b8cff'},{id:'teal',n:'Firuzəyi',c:'#12a5b5'},{id:'green',n:'Yaşıl',c:'#22a860'},{id:'orange',n:'Narıncı',c:'#f07a1a'},{id:'red',n:'Qırmızı',c:'#e5484d'},{id:'pink',n:'Çəhrayı',c:'#e93d8f'}];
+  var ACC=[{id:'auto',n:'Mahnıya görə',c:'conic-gradient(#ff5e62,#ffd34e,#4ade80,#38bdf8,#a78bfa,#f472b6,#ff5e62)'},{id:'violet',n:'Bənövşəyi',c:'#8f77ff'},{id:'blue',n:'Mavi',c:'#3b8cff'},{id:'teal',n:'Firuzəyi',c:'#12a5b5'},{id:'green',n:'Yaşıl',c:'#22a860'},{id:'orange',n:'Narıncı',c:'#f07a1a'},{id:'red',n:'Qırmızı',c:'#e5484d'},{id:'pink',n:'Çəhrayı',c:'#e93d8f'}];
   var MODES=[{id:'auto',n:'Avtomatik'},{id:'light',n:'Açıq'},{id:'dark',n:'Tünd'}];
-  var accent=read('melodiya.accent')||'violet', mode=read('melodiya.mode')||'auto';
+  var accent=read('melodiya.accent2')||'auto', mode=read('melodiya.mode')||'auto';
+  var darkMQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function isDark(){var t=document.documentElement.getAttribute('data-theme');return t?t==='dark':!!(darkMQ&&darkMQ.matches)}
+  function applyDyn(){
+    var r=document.documentElement;
+    if(accent!=='auto'){r.removeAttribute('data-dyn');r.style.removeProperty('--accent');r.style.removeProperty('--accent-fg');return}
+    var h=idx>=0&&tracks[idx]?(hue(tracks[idx].title)+25)%360:262,d=isDark();
+    r.setAttribute('data-dyn','1');
+    r.style.setProperty('--accent',d?'hsl('+h+',85%,68%)':'hsl('+h+',75%,42%)');
+    r.style.setProperty('--accent-fg',d?'#0f0d1a':'#ffffff');
+  }
+  if(darkMQ){var cb=function(){applyDyn()};if(darkMQ.addEventListener)darkMQ.addEventListener('change',cb);else if(darkMQ.addListener)darkMQ.addListener(cb)}
   function applyLook(){
     var r=document.documentElement;
-    if(accent==='violet')r.removeAttribute('data-accent');else r.setAttribute('data-accent',accent);
+    if(accent==='violet'||accent==='auto')r.removeAttribute('data-accent');else r.setAttribute('data-accent',accent);
     if(mode==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',mode);
     var nm='';ACC.forEach(function(a){if(a.id===accent)nm=a.n});
     $('lookName').textContent=nm;
     Array.prototype.forEach.call($('swatches').children,function(b){b.setAttribute('aria-pressed',b.dataset.a===accent?'true':'false')});
     MODES.forEach(function(m){$('mode_'+m.id).classList.toggle('on',m.id===mode)});
+    applyDyn();
   }
   $('swatches').innerHTML=ACC.map(function(a){return '<button class="sw" data-a="'+a.id+'" style="--c:'+a.c+'" aria-label="'+a.n+'"></button>'}).join('');
   $('modes').innerHTML=MODES.map(function(m){return '<button class="chip" id="mode_'+m.id+'" data-m="'+m.id+'">'+m.n+'</button>'}).join('');
-  $('swatches').addEventListener('click',function(e){var b=e.target.closest('.sw');if(!b)return;accent=b.dataset.a;save('melodiya.accent',accent);applyLook()});
+  $('swatches').addEventListener('click',function(e){var b=e.target.closest('.sw');if(!b)return;accent=b.dataset.a;save('melodiya.accent2',accent);applyLook()});
   $('modes').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;mode=b.dataset.m;save('melodiya.mode',mode);applyLook()});
   applyLook();
 

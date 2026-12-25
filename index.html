@@ -353,6 +353,12 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
     -webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
   body:not(.view-player):not(.view-settings)::before{display:none}
 }
+
+/* --- radio --- */
+body.live .seekwrap{visibility:hidden}
+body.live #favNow,body.live #shuf,body.live #rep,body.live #mRep,body.live .mplay .ring{visibility:hidden}
+.qh .tab{padding-inline:12px}
+.queue.radio .qtools select,.queue.radio .qact{display:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
 
@@ -415,7 +421,7 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
   <div class="queue" id="queue">
     <div class="stick">
     <div class="lhead"><h2>Melodiya</h2><button class="circ" id="lAdd" aria-label="Mahnı əlavə et"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg></button></div>
-    <div class="qh"><div class="tabs" id="tabs"><button class="tab on" data-tab="all">Hamısı <span id="cAll">0</span></button><button class="tab" data-tab="fav">Sevimlilər <span id="cFav">0</span></button></div><button class="gear" id="gearBtn" aria-label="Parametrlər"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.5.5 0 00.12-.61l-1.92-3.32a.5.5 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.49.49 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 00-.59.22L2.74 8.87a.49.49 0 00.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 00-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/></svg></button><div class="qact"><button id="qEdit">Düzəlt</button><button id="clear" hidden>Hamısını sil</button></div></div>
+    <div class="qh"><div class="tabs" id="tabs"><button class="tab on" data-tab="all">Hamısı <span id="cAll">0</span></button><button class="tab" data-tab="fav">Sevimlilər <span id="cFav">0</span></button><button class="tab" data-tab="radio">Radio</button></div><button class="gear" id="gearBtn" aria-label="Parametrlər"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.5.5 0 00.12-.61l-1.92-3.32a.5.5 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.49.49 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 00-.59.22L2.74 8.87a.49.49 0 00.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 00-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/></svg></button><div class="qact"><button id="qEdit">Düzəlt</button><button id="clear" hidden>Hamısını sil</button></div></div>
     <div class="qtools"><input type="search" id="q" placeholder="Mahnı axtar" aria-label="Mahnı axtar"><select id="sort" aria-label="Sıralama"><option value="new">Ən yeni əlavə</option><option value="old">Ən köhnə əlavə</option><option value="az">A → Z</option><option value="za">Z → A</option></select></div>
     </div>
     <div id="list"></div>
@@ -430,6 +436,7 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
 </div>
 <div class="carbar"><button class="circ pillb" id="carSleep" aria-label="Yuxu taymeri"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg><span id="carSleepT"></span></button><button class="circ" id="carx" aria-label="Maşın rejimindən çıx"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button></div>
 <audio id="audio" preload="metadata"></audio>
+<audio id="radio" preload="none"></audio>
 
 <script>
 (function(){
@@ -460,6 +467,9 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
     $('qEdit').hidden=!tracks.length;
     $('clear').hidden=!(edit&&tracks.length);
     if(typeof updateMini==='function'){updateMini();updateFavNow()}
+    $('queue').classList.toggle('radio',tab==='radio');
+    $('q').placeholder=tab==='radio'?'Radio axtar':'Mahnı axtar';
+    if(tab==='radio'){renderRadio();return}
     if(!tracks.length){
       l.innerHTML='<div class="empty">Siyahı boşdur.<br>Telefondakı audio faylları seçin, onlar burada görünəcək.<br><button class="add" id="addBtn2">Mahnı seç</button></div>';
       $('addBtn2').onclick=function(){$('file').click()};return;
@@ -476,6 +486,9 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
     l.innerHTML=html||'<div class="empty">'+(tab==='fav'&&!q?'Hələ sevimli mahnı yoxdur.<br>Mahnının yanındakı ürək işarəsinə basın.':'Heç nə tapılmadı.')+'</div>';
   }
   $('list').addEventListener('click',function(e){
+    var rs=e.target.closest('[data-r]');
+    if(rs){playRadio(+rs.dataset.r);openPlayer();return}
+    if(e.target.closest('#radioRetry')){loadStations();return}
     var d=e.target.closest('.del');
     if(d){removeAt(+d.dataset.d);return}
     var f=e.target.closest('.favb');
@@ -539,7 +552,10 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
 
   function load(i,play){
     if(i<0||i>=tracks.length)return;
-    idx=i;var t=tracks[i];save('melodiya.last',String(t.id));
+    if(play||live)stopRadio();
+    idx=i;var t=tracks[i];
+    resume=null;
+    save('melodiya.last',String(t.id));save('melodiya.pos','0');
     audio.src=t.url;
     $('title').textContent=t.title;$('sub').textContent=t.artist;
     $('art').style.setProperty('--artbg',grad(t.title));$('artL').textContent=t.title.charAt(0).toUpperCase();
@@ -548,6 +564,24 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
     setMeta(t);
     applyDyn();
   }
+
+  // ---- Qaldığı yerdən davam ----
+  var resume=null,lastSave=0;
+  function savePos(){
+    // yeni yüklənən fayl saxlanmış yerə keçməmiş 0 yazılmasın
+    if(idx<0||!tracks[idx]||resume!==null||!audio.duration)return;
+    save('melodiya.last',String(tracks[idx].id));save('melodiya.pos',String(Math.floor(audio.currentTime)));
+  }
+  audio.addEventListener('loadedmetadata',function(){
+    if(resume===null)return;
+    var p=resume;resume=null;
+    if(p>0&&p<audio.duration-3)audio.currentTime=p;
+  });
+  audio.addEventListener('timeupdate',function(){var n=Date.now();if(n-lastSave>2000){lastSave=n;savePos()}});
+  audio.addEventListener('pause',savePos);
+  audio.addEventListener('seeked',savePos);
+  window.addEventListener('pagehide',savePos);
+  document.addEventListener('visibilitychange',savePos);
 
   function step(d){
     if(!tracks.length)return;
@@ -574,11 +608,12 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
   });
 
   $('play').onclick=function(){
+    if(live){radio.paused?startStream():radio.pause();return}
     if(idx<0){if(tracks.length)load(order[0]||0,true);else $('file').click();return}
     audio.paused?audio.play().catch(function(){}):audio.pause();
   };
-  $('next').onclick=function(){step(1)};
-  $('prev').onclick=function(){if(audio.currentTime>3){audio.currentTime=0}else step(-1)};
+  $('next').onclick=function(){if(live)stepRadio(1);else step(1)};
+  $('prev').onclick=function(){if(live){stepRadio(-1);return}if(audio.currentTime>3){audio.currentTime=0}else step(-1)};
   $('shuf').onclick=function(){shuffle=!shuffle;this.classList.toggle('on',shuffle);buildOrder()};
   $('rep').onclick=function(){
     repeat=(repeat+1)%3;this.classList.toggle('on',repeat>0);
@@ -638,11 +673,11 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
   }
   if(MS){
     var act=function(name,fn){try{navigator.mediaSession.setActionHandler(name,fn)}catch(e){}};
-    act('play',function(){audio.play().catch(function(){})});
-    act('pause',function(){audio.pause()});
-    act('stop',function(){audio.pause();audio.currentTime=0});
-    act('nexttrack',function(){step(1)});
-    act('previoustrack',function(){if(audio.currentTime>3){audio.currentTime=0}else step(-1)});
+    act('play',function(){if(live)startStream();else audio.play().catch(function(){})});
+    act('pause',function(){if(live)radio.pause();else audio.pause()});
+    act('stop',function(){if(live){radio.pause();return}audio.pause();audio.currentTime=0});
+    act('nexttrack',function(){if(live)stepRadio(1);else step(1)});
+    act('previoustrack',function(){if(live){stepRadio(-1);return}if(audio.currentTime>3){audio.currentTime=0}else step(-1)});
     act('seekbackward',function(d){audio.currentTime=Math.max(0,audio.currentTime-((d&&d.seekOffset)||10));updatePos(true)});
     act('seekforward',function(d){audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+((d&&d.seekOffset)||10));updatePos(true)});
     act('seekto',function(d){if(d&&typeof d.seekTime==='number'){audio.currentTime=d.seekTime;updatePos(true)}});
@@ -655,8 +690,8 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
   document.addEventListener('keydown',function(e){
     if(e.target.tagName==='INPUT')return;
     if(e.code==='Space'){e.preventDefault();$('play').click()}
-    if(e.code==='ArrowRight')step(1);
-    if(e.code==='ArrowLeft')step(-1);
+    if(e.code==='ArrowRight')$('next').click();
+    if(e.code==='ArrowLeft')$('prev').click();
   });
 
   // ---- Sıralama və axtarış ----
@@ -747,7 +782,7 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
   function applyDyn(){
     var r=document.documentElement;
     if(accent!=='auto'){r.removeAttribute('data-dyn');r.style.removeProperty('--accent');r.style.removeProperty('--accent-fg');setBar(null);return}
-    var h=idx>=0&&tracks[idx]?(hue(tracks[idx].title)+25)%360:262,d=isDark();
+    var name=live?live.name:(idx>=0&&tracks[idx]?tracks[idx].title:null),h=name!==null?(hue(name)+25)%360:262,d=isDark();
     r.setAttribute('data-dyn','1');
     r.style.setProperty('--accent',d?'hsl('+h+',85%,68%)':'hsl('+h+',75%,42%)');
     r.style.setProperty('--accent-fg',d?'#0f0d1a':'#ffffff');
@@ -799,8 +834,8 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
   function endSleep(){
     var v=audio.volume,i=0,n=15;
     var f=setInterval(function(){
-      i++;audio.volume=Math.max(0,v*(1-i/n));
-      if(i>=n){clearInterval(f);audio.pause();audio.volume=v;if(document.body.classList.contains('car'))setCar(false)}
+      i++;audio.volume=radio.volume=Math.max(0,v*(1-i/n));
+      if(i>=n){clearInterval(f);audio.pause();radio.pause();audio.volume=radio.volume=v;if(document.body.classList.contains('car'))setCar(false)}
     },200);
   }
   $('tchips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(c)setTimer(+c.dataset.t)});
@@ -816,9 +851,10 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
   function frame(t){
     raf=0;if(!lastT)lastT=t;
     var dt=Math.min((t-lastT)/1000,.1);lastT=t;
-    if(!audio.paused&&!drag&&!reduce)rot=(rot+dt*51.4)%360;
+    var on=!audio.paused||!radio.paused;
+    if(on&&!drag&&!reduce)rot=(rot+dt*51.4)%360;
     $('art').style.transform='rotate('+rot+'deg)';
-    if(!audio.paused||drag)raf=requestAnimationFrame(frame);else lastT=0;
+    if(on||drag)raf=requestAnimationFrame(frame);else lastT=0;
   }
   function kick(){if(!raf){lastT=0;raf=requestAnimationFrame(frame)}}
   audio.addEventListener('play',kick);
@@ -829,7 +865,7 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
   }
   var artEl=$('art');
   artEl.addEventListener('pointerdown',function(e){
-    if(idx<0||!isFinite(audio.duration)||audio.duration<=0)return;
+    if(live||idx<0||!isFinite(audio.duration)||audio.duration<=0)return;
     drag={ang:angleOf(e),pos:audio.currentTime,start:audio.currentTime,was:!audio.paused,id:e.pointerId};
     try{artEl.setPointerCapture(e.pointerId)}catch(err){}
     audio.pause();artEl.classList.add('drag');kick();
@@ -861,7 +897,7 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
   // ---- Alt pleyer paneli ----
   var RING=125.7;
   function updateMini(){
-    var t=idx>=0?tracks[idx]:null;
+    var t=live?{title:live.name,artist:'Canlı radio'}:(idx>=0?tracks[idx]:null);
     var show=!!t&&!playerView&&!document.body.classList.contains('car');
     $('mini').hidden=!show;
     if(t){$('mTitle').textContent=t.title;$('mSub').textContent=t.artist;$('mThumb').textContent=t.title.charAt(0).toUpperCase();$('mThumb').style.setProperty('--artbg',grad(t.title))}
@@ -912,6 +948,84 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
   audio.addEventListener('pause',function(){document.body.classList.remove('pl');$('mIco').innerHTML='<path d="M8 5v14l11-7z"/>'});
   audio.addEventListener('timeupdate',function(){var r=audio.duration?audio.currentTime/audio.duration:0;$('mRing').style.strokeDashoffset=RING*(1-r)});
 
+  // ---- Azərbaycan radioları (Radio Browser kataloqu) ----
+  var radio=$('radio'),live=null,stations=[],rState='';
+  var APIS=['https://de1.api.radio-browser.info','https://de2.api.radio-browser.info','https://fi1.api.radio-browser.info','https://all.api.radio-browser.info'];
+  try{stations=JSON.parse(read('melodiya.radio')||'[]')||[]}catch(e){}
+  function cleanStations(list){
+    var seen={},hls=!!radio.canPlayType('application/vnd.apple.mpegurl');
+    return list.map(function(x){return {name:String(x.name||'').trim(),url:String(x.url_resolved||x.url||''),code:x.countrycode,hls:x.hls}})
+      .filter(function(x){
+        var k=x.name.toLowerCase();
+        // https saytda yalnız https yayım işləyir
+        if(!x.name||x.code!=='AZ'||x.url.indexOf('https://')!==0||(x.hls&&!hls)||seen[k])return false;
+        return seen[k]=true});
+  }
+  function loadStations(){
+    if(rState==='load')return;
+    rState='load';render();
+    (function attempt(i){
+      if(i>=APIS.length){rState='err';render();return}
+      var c=window.AbortController?new AbortController():null,to=setTimeout(function(){if(c)c.abort()},8000);
+      fetch(APIS[i]+'/json/stations/bycountrycodeexact/AZ?hidebroken=true&order=clickcount&reverse=true',c?{signal:c.signal}:{})
+        .then(function(r){if(!r.ok)throw 0;return r.json()})
+        .then(function(list){clearTimeout(to);stations=cleanStations(list);rState='ok';save('melodiya.radio',JSON.stringify(stations.map(function(x){return {name:x.name,url:x.url}})));render()})
+        .catch(function(){clearTimeout(to);attempt(i+1)});
+    })(0);
+  }
+  function renderRadio(){
+    var l=$('list'),q=($('q').value||'').trim().toLowerCase();
+    if(!rState){loadStations();return}
+    var html=stations.map(function(x,i){
+      if(q&&x.name.toLowerCase().indexOf(q)<0)return '';
+      var cur=live&&live.url===x.url;
+      return '<div class="row'+(cur?' cur':'')+'"><button class="rowmain" data-r="'+i+'"><span class="thumb" style="background:'+grad(x.name)+'">'+(cur?'<span class="eqb"><i></i><i></i><i></i></span>':esc(x.name.charAt(0).toUpperCase()))+'</span><span class="rt"><b>'+esc(x.name)+'</b><small>Canlı radio</small></span></button></div>';
+    }).join('');
+    if(!html)html='<div class="empty">'+(rState==='load'?'Radiolar yüklənir…':rState==='err'?'Siyahını yükləmək olmadı. İnterneti yoxlayın.<br><button class="add" id="radioRetry">Yenidən cəhd et</button>':'Heç nə tapılmadı.')+'</div>';
+    l.innerHTML=html;
+  }
+  function radioText(t){$('sub').textContent=t}
+  function startStream(){
+    if(!live)return;
+    radioText('Qoşulur…');
+    radio.src=live.url; // hər dəfə canlı andan başlasın
+    radio.play().catch(function(){});
+  }
+  function playRadio(i){
+    var x=stations[i];if(!x)return;
+    live=x;audio.pause();
+    document.body.classList.add('live');
+    $('title').textContent=x.name;
+    $('art').style.setProperty('--artbg',grad(x.name));$('artL').textContent=x.name.charAt(0).toUpperCase();
+    startStream();
+    if(MS){try{navigator.mediaSession.metadata=new MediaMetadata({title:x.name,artist:'Canlı radio',album:'Melodiya'});navigator.mediaSession.setPositionState&&navigator.mediaSession.setPositionState()}catch(e){}}
+    applyDyn();render();
+  }
+  function stopRadio(){
+    if(!live)return;
+    live=null;radio.pause();radio.removeAttribute('src');radio.load();
+    document.body.classList.remove('live');
+    radioUI(false);
+  }
+  function stepRadio(d){
+    if(!stations.length)return;
+    var i=0;for(;i<stations.length;i++)if(stations[i].url===live.url)break;
+    playRadio((i+d+stations.length)%stations.length);
+  }
+  function radioUI(on){
+    var ic=on?'<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+    $('playI').innerHTML=ic;$('mIco').innerHTML=ic;
+    $('art').classList.toggle('playing',on);$('stage').classList.toggle('playing',on);document.body.classList.toggle('pl',on);
+    $('play').setAttribute('aria-label',on?'Dayandır':'Oxut');
+  }
+  radio.addEventListener('play',function(){radioUI(true);kick();if(MS)navigator.mediaSession.playbackState='playing'});
+  radio.addEventListener('pause',function(){if(!live)return;radioUI(false);if(MS)navigator.mediaSession.playbackState='paused'});
+  radio.addEventListener('playing',function(){radioText('Canlı yayım')});
+  radio.addEventListener('waiting',function(){radioText('Qoşulur…')});
+  radio.addEventListener('error',function(){if(live){radioUI(false);radioText('Bu stansiya hazırda işləmir')}});
+  audio.addEventListener('play',function(){if(live){stopRadio();var t=tracks[idx];if(t){load(idx,false);audio.play().catch(function(){})}}});
+  $('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b&&b.dataset.tab==='radio'&&rState!=='ok'&&rState!=='load'){loadStations()}});
+
   // ---- Maşın rejimi ----
   var wl=null;
   function reWake(){try{if(document.body.classList.contains('car')&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){if(wl===l){wl=null;reWake()}})}).catch(function(){})}catch(e){}}
@@ -939,7 +1053,14 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
     recs.forEach(addTrack);
     applySort();render();
     $('shuf').classList.add('on');
-    if(tracks.length){load(order[0],true)}
+    if(tracks.length){
+      var id=read('melodiya.last'),pos=+read('melodiya.pos')||0,k=-1;
+      for(var i=0;i<tracks.length;i++)if(String(tracks[i].id)===id){k=i;break}
+      if(k<0){load(order[0],true);return}
+      order.splice(order.indexOf(k),1);order.unshift(k); // qarışıq sıra bu mahnıdan başlasın
+      load(k,true);
+      resume=pos;save('melodiya.pos',String(pos));
+    }
   });
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 })();

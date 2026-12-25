@@ -359,6 +359,9 @@ body.live .seekwrap{visibility:hidden}
 body.live #favNow,body.live #shuf,body.live #rep,body.live #mRep,body.live .mplay .ring{visibility:hidden}
 .qh .tab{padding-inline:12px}
 .queue.radio .qtools select,.queue.radio .qact{display:none}
+
+/* maşın rejimi: sürüşdürmə jesti üçün brauzerin öz sürüşdürməsi söndürülür */
+body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
 
@@ -893,6 +896,24 @@ body.live #favNow,body.live #shuf,body.live #rep,body.live #mRep,body.live .mpla
   }
   artEl.addEventListener('pointerup',endDrag);
   artEl.addEventListener('pointercancel',endDrag);
+
+  // ---- Maşın rejimi: soldan sağa = növbəti, sağdan sola = əvvəlki ----
+  var swipe=null,swTimer=0;
+  document.addEventListener('pointerdown',function(e){
+    swipe=null;
+    if(!document.body.classList.contains('car')||!e.isPrimary||e.target.closest('button,input,#art'))return;
+    swipe={x:e.clientX,y:e.clientY,id:e.pointerId};
+  });
+  document.addEventListener('pointerup',function(e){
+    if(!swipe||e.pointerId!==swipe.id)return;
+    var dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.3)return;
+    var d=dx>0?1:-1;
+    if(live)stepRadio(d);else step(d);
+    $('tip').textContent=d>0?'Növbəti ⏭':'⏮ Əvvəlki';$('tip').hidden=false;
+    clearTimeout(swTimer);swTimer=setTimeout(function(){$('tip').hidden=true},900);
+  });
+  document.addEventListener('pointercancel',function(){swipe=null});
 
   // ---- Alt pleyer paneli ----
   var RING=125.7;

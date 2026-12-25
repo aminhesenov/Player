@@ -362,6 +362,13 @@ body.live #favNow,body.live #shuf,body.live #rep,body.live #mRep,body.live .mpla
 
 /* maşın rejimi: sürüşdürmə jesti üçün brauzerin öz sürüşdürməsi söndürülür */
 body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
+
+/* giriş ekranı: CSS ilə öz-özünə itir */
+.splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0f0d1a;color:#f1eefc;text-align:center;animation:splashOut .4s ease 1.6s forwards}
+.splash img{width:128px;height:128px}
+.splash b{font-size:28px}
+.splash span{font-size:15px;color:#b4aecb}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
 
@@ -438,6 +445,7 @@ body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
   <button class="mbtn mplay" id="mPlay" aria-label="Oxut"><svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle id="mRing" cx="24" cy="24" r="20"/></svg><svg class="ico" viewBox="0 0 24 24" id="mIco"><path d="M8 5v14l11-7z"/></svg></button>
 </div>
 <div class="carbar"><button class="circ pillb" id="carSleep" aria-label="Yuxu taymeri"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg><span id="carSleepT"></span></button><button class="circ" id="carx" aria-label="Maşın rejimindən çıx"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button></div>
+<div class="splash" aria-hidden="true"><img src="icon-512.png" alt=""><b>Melodiya</b><span>Müəllif: Amin Hasanov</span></div>
 <audio id="audio" preload="metadata"></audio>
 <audio id="radio" preload="none"></audio>
 

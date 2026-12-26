@@ -357,7 +357,8 @@ html[data-dyn] .stick,html[data-dyn] body::before{background-color:var(--bg);bac
 /* --- radio --- */
 body.live .seekwrap{visibility:hidden}
 body.live #favNow,body.live #shuf,body.live #rep,body.live #mRep,body.live .mplay .ring{visibility:hidden}
-.qh .tab{padding-inline:12px}
+.qh{column-gap:6px}
+.qh .tab{padding-inline:10px}
 .queue.radio .qtools select,.queue.radio .qact{display:none}
 
 /* maşın rejimi: sürüşdürmə jesti üçün brauzerin öz sürüşdürməsi söndürülür */
@@ -369,6 +370,24 @@ body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
 .splash b{font-size:28px}
 .splash span{font-size:15px;color:#b4aecb}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
+
+/* canlı açılış: M dalğası çəkilir */
+.splash{animation-delay:2.2s}
+.splash svg{width:min(60vw,230px);height:auto}
+.splash path{stroke-dasharray:1 2;stroke-dashoffset:1;animation:draw 1.4s cubic-bezier(.6,0,.3,1) .15s forwards}
+.splash circle{opacity:0;animation:pop .3s ease 1.5s forwards}
+.splash b,.splash span{opacity:0;animation:pop .5s ease .9s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.splash path{animation:none;stroke-dashoffset:0}.splash circle,.splash b,.splash span{animation:none;opacity:1}}
+/* əlifba zolağı */
+.azbar{position:fixed;z-index:6;width:26px;display:flex;flex-direction:column;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.azbar[hidden],body.view-player .azbar,body.view-settings .azbar,body.car .azbar{display:none}
+.azbar span{flex:0 1 20px;min-height:0;display:flex;align-items:center;justify-content:center;font:600 11px/1 system-ui,sans-serif;color:var(--fg);opacity:.65}
+.azbar span.sel{color:var(--accent);opacity:1;font-size:15px}
+.azbubble{position:fixed;z-index:7;right:52px;top:45%;width:72px;height:72px;border-radius:50%;background:var(--accent);color:var(--accent-fg,#fff);display:flex;align-items:center;justify-content:center;font:700 34px system-ui,sans-serif;pointer-events:none}
+.azbubble[hidden]{display:none}
+#list.has-az{padding-right:24px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
 
@@ -445,7 +464,9 @@ body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
   <button class="mbtn mplay" id="mPlay" aria-label="Oxut"><svg class="ring" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><circle id="mRing" cx="24" cy="24" r="20"/></svg><svg class="ico" viewBox="0 0 24 24" id="mIco"><path d="M8 5v14l11-7z"/></svg></button>
 </div>
 <div class="carbar"><button class="circ pillb" id="carSleep" aria-label="Yuxu taymeri"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg><span id="carSleepT"></span></button><button class="circ" id="carx" aria-label="Maşın rejimindən çıx"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button></div>
-<div class="splash" aria-hidden="true"><img src="icon-512.png" alt=""><b>Melodiya</b><span>Tərtibatçı: Amin Hasanov</span></div>
+<div class="splash" aria-hidden="true"><svg viewBox="40 110 432 340"><path pathLength="1" d="M70 300 C110 300 112 150 164 150 C222 150 212 340 256 340 C300 340 290 150 348 150 C400 150 402 300 442 300" fill="none" stroke="#8b6bff" stroke-width="44" stroke-linecap="round"/><circle cx="256" cy="412" r="22" fill="#7dffd4"/></svg><b>Melodiya</b><span>Tərtibatçı: Amin Hasanov</span></div>
+<div class="azbar" id="azbar" aria-hidden="true" hidden></div>
+<div class="azbubble" id="azbubble" aria-hidden="true" hidden></div>
 <audio id="audio" preload="metadata"></audio>
 <audio id="radio" preload="none"></audio>
 
@@ -707,11 +728,19 @@ body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
 
   // ---- Sıralama və axtarış ----
   var sortMode=read('melodiya.sort')||'new';
+  // Azərbaycan əlifbası sırası (bəzi brauzerlər Ç/C, Ş/S və s. hərfləri qarışdırır)
+  function azKey(t){
+    return Array.prototype.map.call(String(t).trim().toLocaleLowerCase('az'),function(c){
+      var i='abcçdeəfgğhxıijkqlmnoöprsştuüvwyz'.indexOf(c),n=c.charCodeAt(0);
+      return String.fromCharCode(i>=0?1000+i:(c>='0'&&c<='9'?500+n:(n<128?n:2000+Math.min(n,60000))));
+    }).join('');
+  }
+  function azCompare(a,b){var x=azKey(a),y=azKey(b);return x<y?-1:x>y?1:0}
   function applySort(){
     var cid=(idx>=0&&tracks[idx])?tracks[idx].id:null;
     tracks.sort(function(a,b){
-      if(sortMode==='az')return a.title.localeCompare(b.title,'az');
-      if(sortMode==='za')return b.title.localeCompare(a.title,'az');
+      if(sortMode==='az')return azCompare(a.title,b.title);
+      if(sortMode==='za')return azCompare(b.title,a.title);
       if(sortMode==='old')return a.added-b.added;
       return b.added-a.added;
     });
@@ -922,6 +951,52 @@ body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
     clearTimeout(swTimer);swTimer=setTimeout(function(){$('tip').hidden=true},900);
   });
   document.addEventListener('pointercancel',function(){swipe=null});
+
+  // ---- Əlifba zolağı (yalnız A→Z / Z→A sıralamasında) ----
+  var azRows={},azDrag=false,azCur='';
+  function azLetter(t){var c=(t.trim().charAt(0)||'#').toLocaleUpperCase('az');return c.toLowerCase()!==c.toUpperCase()?c:'#'}
+  function placeAZ(){
+    var bar=$('azbar'),r=$('list').getBoundingClientRect(),st=document.querySelector('.stick');
+    if(bar.hidden||!r.width)return;
+    bar.style.right=Math.max(0,document.documentElement.clientWidth-r.right-4)+'px';
+    bar.style.top=(st.offsetHeight+6)+'px';
+    bar.style.bottom='calc(env(safe-area-inset-bottom,0px) + 104px)';
+  }
+  function buildAZ(){
+    var bar=$('azbar'),letters=[];azRows={};
+    if((sortMode==='az'||sortMode==='za')&&tab!=='radio'&&!edit){
+      Array.prototype.forEach.call(document.querySelectorAll('#list .row'),function(row){
+        var b=row.querySelector('.rt b');if(!b)return;
+        var c=azLetter(b.textContent);
+        if(!azRows[c]){azRows[c]=row;letters.push(c)}
+      });
+    }
+    bar.hidden=letters.length<2;
+    $('list').classList.toggle('has-az',!bar.hidden);
+    bar.innerHTML=letters.map(function(c){return '<span>'+esc(c)+'</span>'}).join('');
+    placeAZ();
+  }
+  function azGo(y){
+    var items=$('azbar').children,best=null,d=1e9;
+    for(var i=0;i<items.length;i++){var r=items[i].getBoundingClientRect(),k=Math.abs(y-(r.top+r.height/2));if(k<d){d=k;best=items[i]}}
+    if(!best)return;
+    var c=best.textContent;
+    $('azbubble').textContent=c;$('azbubble').hidden=false;
+    for(var j=0;j<items.length;j++)items[j].classList.toggle('sel',items[j]===best);
+    if(c===azCur||!azRows[c])return;
+    azCur=c;
+    var h=document.querySelector('.stick').offsetHeight;
+    window.scrollTo({top:azRows[c].getBoundingClientRect().top+window.pageYOffset-h-4,behavior:'instant'});
+  }
+  function azEnd(){azDrag=false;azCur='';$('azbubble').hidden=true;Array.prototype.forEach.call($('azbar').children,function(x){x.classList.remove('sel')})}
+  $('azbar').addEventListener('pointerdown',function(e){e.preventDefault();azDrag=true;azCur='';try{this.setPointerCapture(e.pointerId)}catch(_){}azGo(e.clientY)});
+  $('azbar').addEventListener('pointermove',function(e){if(azDrag)azGo(e.clientY)});
+  $('azbar').addEventListener('pointerup',azEnd);
+  $('azbar').addEventListener('pointercancel',azEnd);
+  new MutationObserver(buildAZ).observe($('list'),{childList:true});
+  window.addEventListener('resize',placeAZ);
+  if(window.ResizeObserver){var azRO=new ResizeObserver(placeAZ);azRO.observe(document.querySelector('.stick'));azRO.observe($('list'))}
+  buildAZ();
 
   // ---- Alt pleyer paneli ----
   var RING=125.7;

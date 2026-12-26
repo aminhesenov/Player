@@ -1085,9 +1085,9 @@ body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
     if(tracks.length){
       var id=read('melodiya.last'),pos=+read('melodiya.pos')||0,k=-1;
       for(var i=0;i<tracks.length;i++)if(String(tracks[i].id)===id){k=i;break}
-      if(k<0){load(order[0],true);return}
+      if(k<0){load(order[0],false);return}
       order.splice(order.indexOf(k),1);order.unshift(k); // qarışıq sıra bu mahnıdan başlasın
-      load(k,true);
+      load(k,false);
       resume=pos;save('melodiya.pos',String(pos));
     }
   });

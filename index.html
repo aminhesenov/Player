@@ -194,7 +194,7 @@ body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .row:hover,.row.cur{background:transparent}
 .row .rowmain{gap:14px}
 .thumb{width:62px;height:62px;border-radius:18px;font-size:24px;position:relative;overflow:hidden;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
-.thumb .eqb{position:absolute;inset:0;background:rgba(0,0,0,.38);display:flex;align-items:flex-end;justify-content:center;gap:5px;padding-bottom:17px}
+.lkth .eqb{position:absolute;inset:0;background:rgba(0,0,0,.38);display:flex;align-items:flex-end;justify-content:center;gap:5px;padding-bottom:17px}
 .eqb i{width:7px;height:22px;border-radius:4px;background:#fff;transform-origin:bottom;animation:eqb .9s ease-in-out infinite alternate;animation-play-state:paused}
 .eqb i:nth-child(2){animation-duration:.65s;animation-delay:-.3s}
 .eqb i:nth-child(3){animation-duration:1.1s;animation-delay:-.6s}
@@ -390,18 +390,49 @@ body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
 #list.has-az{padding-right:24px}
 /* --- görünüş: disk / dalğa / kaset --- */
 .vis{position:absolute;inset:0;display:none;pointer-events:none}
-.stage[data-look=wave] .art,.stage[data-look=tape] .art{visibility:hidden}
-body .stage[data-look=wave] .arm,body .stage[data-look=tape] .arm{display:none}
-.stage[data-look=wave] .vwave{display:flex;align-items:center;justify-content:space-between}
-.stage[data-look=tape] .vtape{display:grid;align-content:center}
+.stage:not([data-look=disk]) .art{visibility:hidden}
+body .stage:not([data-look=disk]) .arm{display:none}
+.stage[data-look=wave] .vwave,.stage[data-look=tape] .vtape,.stage[data-look=cd] .vcd,.stage[data-look=reel] .vreel,.stage[data-look=radio] .vradio,.stage[data-look=speaker] .vspeaker,.stage[data-look=ring] .vring,.stage[data-look=led] .vled,.lkth .vis{display:flex;align-items:center;justify-content:center}
+.stage[data-look=wave] .vwave,.lkth .vwave{justify-content:space-between}
+.vis>svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--font-display)}
+.lkth .vwave i{width:2.4%;transform:scaleY(.85);box-shadow:none}
 .vwave i{display:block;width:2.1%;max-height:82%;border-radius:99px;background:linear-gradient(#fff,var(--accent) 35%,var(--accent) 65%,#fff);box-shadow:0 0 14px -2px var(--accent);transform:scaleY(.28);transition:transform .35s ease}
 .stage.playing .vwave i{animation-name:wavebar;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
 @keyframes wavebar{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
-.vtape svg{display:block;width:100%;height:auto;font-family:var(--font-display);filter:drop-shadow(0 18px 24px rgba(0,0,0,.4))}
-.vtape svg svg{filter:none}
-.vtape .reel{animation:spin 3s linear infinite;animation-play-state:paused}
-.stage.playing .vtape .reel{animation-play-state:running}
-@media (prefers-reduced-motion:reduce){.stage.playing .vwave i{animation:none;transform:scaleY(.7)}.vtape .reel{animation:none}}
+.vtape>svg{filter:drop-shadow(0 18px 24px rgba(0,0,0,.4))}
+.vis .reel{animation:spin 3s linear infinite;animation-play-state:paused}
+.vreel>svg,.vradio>svg,.vspeaker>svg{filter:drop-shadow(0 14px 20px rgba(0,0,0,.35))}
+.cd{width:94%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(from 30deg,#d9dbe6,#9fe3ff,#e9d2ff,#fff,#ffd9a8,#c9f7c5,#d9dbe6,#8fd0ff,#f3c4ff,#fff,#ffe2a8,#d9dbe6);box-shadow:0 20px 40px -14px rgba(0,0,0,.45);animation:spin 4s linear infinite;animation-play-state:paused}
+.cd b{width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,transparent 0 17%,#aaa6b8 17% 19%,#e9e7f0 19% 46%,var(--accent) 47%)}
+.cd em{position:absolute;top:33%;color:#fff;font-style:normal;font-weight:700;font-size:11px;letter-spacing:.08em}
+.lkth .cd em{display:none}
+.cone{transform-origin:150px 190px;animation:beat .5s ease-in-out infinite alternate;animation-play-state:paused}
+.wring{transform-origin:150px 190px;opacity:0;animation:wring 1.5s ease-out infinite;animation-play-state:paused}
+@keyframes beat{from{transform:scale(.94)}to{transform:scale(1.04)}}
+@keyframes wring{from{transform:scale(.75);opacity:.8}to{transform:scale(1.3);opacity:0}}
+.grill{animation:glow .6s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+.rb{fill:var(--muted);opacity:.45;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.7);animation:rbar .7s ease-in-out infinite alternate;animation-play-state:paused}
+.rb.on{fill:var(--accent);opacity:1}
+@keyframes rbar{from{transform:scaleY(.4)}to{transform:scaleY(1.1)}}
+.vring .ctr{position:absolute;left:21%;top:21%;width:58%;height:58%;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:700;font-size:64px;background:var(--accent);box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+.lkth .vring .ctr{font-size:20px}
+.ledbox{width:100%;height:80%;background:#15131d;border-radius:8%;padding:6%;box-sizing:border-box;display:flex;gap:2.4%;box-shadow:0 18px 30px -14px rgba(0,0,0,.5)}
+.ledbox u{flex:1;position:relative;text-decoration:none;-webkit-mask:repeating-linear-gradient(to top,#000 0 5%,transparent 5% 7.143%);mask:repeating-linear-gradient(to top,#000 0 5%,transparent 5% 7.143%);background:rgba(255,255,255,.09)}
+.ledbox u::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#45e08a 0 50%,#ffc247 50% 78.6%,#ff4d5a 78.6%);clip-path:inset(var(--a) 0 0 0);animation:ledb var(--t) steps(6) infinite alternate;animation-play-state:paused}
+@keyframes ledb{from{clip-path:inset(var(--a) 0 0 0)}to{clip-path:inset(var(--b) 0 0 0)}}
+.stage.playing .vis .reel,.stage.playing .cd,.stage.playing .cone,.stage.playing .wring,.stage.playing .grill,.stage.playing .rb,.stage.playing .ledbox u::after{animation-play-state:running}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(10,8,18,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheetin{width:100%;max-width:460px;max-height:88vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:16px 14px max(18px,env(safe-area-inset-bottom,0px))}
+.sheetin h3{margin:0 4px 12px;font-family:var(--font-display);font-size:18px}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lk{font:inherit;font-size:13px;color:var(--fg);background:var(--surface2);border:2px solid transparent;border-radius:18px;padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lk[aria-pressed=true]{border-color:var(--accent);font-weight:700}
+.lkth{position:relative;width:80px;height:80px;flex:none;display:block;pointer-events:none}
+.lkth .vis>svg,.lkth .cd,.lkth .ledbox,.lkth .ctr{filter:none;box-shadow:none}
+.tdisk{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,var(--accent) 0 22%,transparent 23%),repeating-radial-gradient(circle,#0c0b14 0 2px,#23212e 2px 4px)}
+@media (prefers-reduced-motion:reduce){.stage.playing .vwave i{animation:none;transform:scaleY(.7)}.vis *,.vis *::after{animation:none!important}}
 /* maşın rejimi, şaquli ekran: düymələr ekranın eninə sığsın */
 @media (orientation:portrait){
   body.car .ctrl{min-width:0}
@@ -423,6 +454,7 @@ body .stage[data-look=wave] .arm,body .stage[data-look=tape] .arm{display:none}
     <div class="topl"><button class="circ" id="collapse" aria-label="Siyahıya qayıt"><svg viewBox="0 0 24 24"><path d="M7.4 8.6L12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></button><div class="brand">Melodiya</div></div>
     <div class="topr"><button class="circ" id="lookBtn" aria-label="Görünüşü dəyiş"><svg viewBox="0 0 24 24" id="lookI"></svg></button><button class="circ" id="carBtn" aria-label="Maşın rejimi"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm11 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM5 11l1.5-4.5h11L19 11H5z"/></svg></button></div>
   </div>
+  <div class="sheet" id="lookSheet" hidden role="dialog" aria-modal="true" aria-label="Görünüş seçimi"><div class="sheetin"><h3>Görünüşü seçin</h3><div class="looks" id="looks"></div></div></div>
   <input type="file" id="file" accept="audio/*" multiple hidden>
 
   <div class="stage" id="stage"><div class="art" id="art"><span id="artL">♪</span></div><div class="arm"></div><div class="vis vwave" aria-hidden="true"><i style="height:30%;animation-duration:0.64s;animation-delay:-0.65s"></i><i style="height:31%;animation-duration:0.87s;animation-delay:-0.37s"></i><i style="height:34%;animation-duration:0.85s;animation-delay:-0.04s"></i><i style="height:48%;animation-duration:0.59s;animation-delay:-0.09s"></i><i style="height:52%;animation-duration:1.05s;animation-delay:-0.12s"></i><i style="height:50%;animation-duration:0.93s;animation-delay:-0.95s"></i><i style="height:65%;animation-duration:0.79s;animation-delay:-0.98s"></i><i style="height:52%;animation-duration:1.07s;animation-delay:-0.29s"></i><i style="height:58%;animation-duration:0.62s;animation-delay:-0.31s"></i><i style="height:85%;animation-duration:0.66s;animation-delay:-0.58s"></i><i style="height:81%;animation-duration:0.77s;animation-delay:-0.55s"></i><i style="height:61%;animation-duration:0.59s;animation-delay:-0.21s"></i><i style="height:86%;animation-duration:0.81s;animation-delay:-0.31s"></i><i style="height:83%;animation-duration:0.82s;animation-delay:-0.3s"></i><i style="height:92%;animation-duration:0.97s;animation-delay:-0.24s"></i><i style="height:83%;animation-duration:0.87s;animation-delay:-0.88s"></i><i style="height:88%;animation-duration:0.72s;animation-delay:-0.98s"></i><i style="height:63%;animation-duration:0.8s;animation-delay:-0.76s"></i><i style="height:62%;animation-duration:0.84s;animation-delay:-0.04s"></i><i style="height:79%;animation-duration:1.01s;animation-delay:-0.57s"></i><i style="height:83%;animation-duration:0.74s;animation-delay:-0.7s"></i><i style="height:70%;animation-duration:0.9s;animation-delay:-0.46s"></i><i style="height:73%;animation-duration:1.12s;animation-delay:-0.47s"></i><i style="height:63%;animation-duration:0.59s;animation-delay:-0.7s"></i><i style="height:58%;animation-duration:1.15s;animation-delay:-0.82s"></i><i style="height:44%;animation-duration:0.78s;animation-delay:-0.67s"></i><i style="height:34%;animation-duration:0.83s;animation-delay:-0.17s"></i><i style="height:31%;animation-duration:0.59s;animation-delay:-0.77s"></i><i style="height:27%;animation-duration:0.7s;animation-delay:-0.39s"></i></div><div class="vis vtape" aria-hidden="true"><svg viewBox="0 0 300 190"><rect x="1" y="1" width="298" height="188" rx="14" fill="#221f2d" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><rect x="24" y="16" width="252" height="128" rx="9" fill="#f6efe2"/><path d="M24 66h252v68H24z" style="fill:var(--accent)"/><path d="M24 134h252v1a9 9 0 0 1-9 9H33a9 9 0 0 1-9-9z" fill="#2f2b3d"/><rect x="34" y="25" width="26" height="26" rx="6" fill="#221f2d"/><text x="47" y="44" text-anchor="middle" fill="#f6efe2" font-size="17" font-weight="700">A</text><path d="M70 41H266M34 60H266" stroke="#c9bfae" stroke-width="1.2"/><text id="tapeT" x="70" y="36" fill="#221f2d" font-size="14" font-weight="700"></text><text id="tapeS" x="70" y="54" fill="#6d6578" font-size="10.5"></text><rect x="58" y="76" width="184" height="54" rx="27" fill="#17151f"/><svg x="112" y="84" width="76" height="38" viewBox="112 84 76 38" overflow="hidden"><rect x="112" y="84" width="76" height="38" rx="6" fill="#3a3548"/><circle id="rollL" cx="90" cy="103" r="34" fill="#7a4d33"/><circle id="rollR" cx="210" cy="103" r="34" fill="#7a4d33"/></svg><g transform="translate(90 103)"><circle r="17" fill="#f4f1fb"/><g class="reel" fill="#17151f"><circle r="7"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(0)"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(60)"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(120)"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(180)"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(240)"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(300)"/></g></g><g transform="translate(210 103)"><circle r="17" fill="#f4f1fb"/><g class="reel" fill="#17151f"><circle r="7"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(0)"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(60)"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(120)"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(180)"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(240)"/><rect x="-2.2" y="-13" width="4.4" height="7" rx="1.2" transform="rotate(300)"/></g></g><path d="M66 189l12-33a6 6 0 0 1 5.600-4h132.800a6 6 0 0 1 5.600 4l12 33z" fill="#2f2b3d"/><g fill="#0f0d17"><circle cx="100" cy="174" r="5.500"/><circle cx="200" cy="174" r="5.500"/><rect x="122" y="168" width="9" height="9" rx="2"/><rect x="169" y="168" width="9" height="9" rx="2"/></g><g transform="translate(13 13)"><circle r="4.2" fill="#4a4658"/><path d="M-2.4 0H2.4M0-2.4V2.4" stroke="#17151f" stroke-width="1.2"/></g><g transform="translate(287 13)"><circle r="4.2" fill="#4a4658"/><path d="M-2.4 0H2.4M0-2.4V2.4" stroke="#17151f" stroke-width="1.2"/></g><g transform="translate(13 177)"><circle r="4.2" fill="#4a4658"/><path d="M-2.4 0H2.4M0-2.4V2.4" stroke="#17151f" stroke-width="1.2"/></g><g transform="translate(287 177)"><circle r="4.2" fill="#4a4658"/><path d="M-2.4 0H2.4M0-2.4V2.4" stroke="#17151f" stroke-width="1.2"/></g></svg></div><div class="tip" id="tip" hidden></div></div>
@@ -1066,6 +1098,8 @@ body .stage[data-look=wave] .arm,body .stage[data-look=tape] .arm{display:none}
   $('gearBtn').onclick=openSettings;
   $('sback').onclick=closeSettings;
   window.addEventListener('popstate',function(){
+    var sh=$('lookSheet');if(!sh.hidden){sh.hidden=true;if(location.hash==='#player')return}
+    else if(playerView&&location.hash==='#player')return;
     var h=location.hash;
     showSettings(h==='#parametrler');
     showPlayer(h==='#player');
@@ -1178,34 +1212,91 @@ body .stage[data-look=wave] .arm,body .stage[data-look=tape] .arm{display:none}
   document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&document.body.classList.contains('car')&&false)setCar(false)});
 
   // ---- Görünüş: disk / dalğa / kaset ----
-  var LOOKS=['disk','wave','tape'],LOOKN={disk:'Disk',wave:'Dalğa',tape:'Kaset'};
-  var LOOKI={
-    disk:'<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 13.500a3.500 3.500 0 110-7 3.500 3.500 0 010 7zm0-4.500a1 1 0 100 2 1 1 0 000-2z"/>',
-    wave:'<path d="M3 10h2v4H3zm4-4h2v12H7zm4-3h2v18h-2zm4 5h2v8h-2zm4 2h2v4h-2z"/>',
-    tape:'<path fill-rule="evenodd" d="M4 5h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zm4 5a2 2 0 100 4 2 2 0 000-4zm8 0a2 2 0 100 4 2 2 0 000-4zm-5.500 1.200v1.600h3v-1.600zM7 19l1.200-2.500h7.600L17 19z"/>'
-  };
+  var LOOKS=['disk','wave','tape','cd','reel','radio','speaker','ring','led'],
+    LOOKN={disk:'Disk',wave:'Dalğa',tape:'Kaset',cd:'CD disk',reel:'Bobin',radio:'Retro radio',speaker:'Dinamik',ring:'Halqa',led:'LED'};
+  (function(){
+    function vis(n,h){var d=document.createElement('div');d.className='vis v'+n;d.setAttribute('aria-hidden','true');d.innerHTML=h;$('stage').insertBefore(d,$('tip'))}
+    function svg(box,h){return '<svg viewBox="'+box+'">'+h+'</svg>'}
+    function circ(x,y,r,f,x2){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(x2||'')+'/>'}
+    var ac=' style="fill:var(--accent)"',i,j,h;
+    vis('cd','<div class="cd"><b></b><em>MELODİYA</em></div>');
+    function reel(x){
+      var h='';[0,120,240].forEach(function(a){h+='<path d="M0 -14L14 -46A48 48 0 0 1 36 -32L12 -7Z" fill="#221f2d" transform="rotate('+a+')"/>'});
+      return '<g transform="translate('+x+' 105)">'+circ(0,0,62,'#c9c6d3')+circ(0,0,55,'#7a4d33')+circ(0,0,50,'#e6e4ee')+'<g class="reel">'+h+'</g><circle r="12"'+ac+'/></g>';
+    }
+    vis('reel',svg('0 20 300 260','<rect x="6" y="30" width="288" height="240" rx="18" fill="#2b2838"/>'+reel(80)+reel(220)+
+      '<path d="M45 154Q70 222 118 222H182Q230 222 255 154" fill="none" stroke="#7a4d33" stroke-width="4"/><rect x="118" y="205" width="64" height="30" rx="6" fill="#c9c6d3"/>'+
+      '<circle cx="60" cy="247" r="11"'+ac+'/>'+circ(92,247,11,'#c9c6d3')+'<rect x="190" y="238" width="80" height="18" rx="5" fill="#f6efe2"/><path d="M196 247h40" stroke="#c0392b" stroke-width="3"/>'));
+    h='';for(i=-4;i<=4;i++)for(j=-4;j<=4;j++)if(i*i+j*j<=17)h+=circ(94+i*13,157+j*13,3.6,'#a99db5');
+    var tk='';for(i=0;i<10;i++)tk+='<path d="M'+(178+i*8)+' 104v'+(i%3?7:12)+'" stroke="#f1e6d2" stroke-width="1.5"/>';
+    vis('radio',svg('0 0 300 270','<path d="M70 62L235 18" stroke="#8a8698" stroke-width="5" stroke-linecap="round"/><rect x="6" y="62" width="288" height="190" rx="28" fill="#8a5332"/><rect x="20" y="76" width="260" height="162" rx="18" fill="#f1e6d2"/>'+
+      circ(94,157,60,'#3a3040')+'<g class="grill">'+h+'</g><rect x="170" y="94" width="94" height="52" rx="8" fill="#2b2333"/>'+tk+
+      '<path class="needle" d="M178 98v44" stroke="#ff5a3c" stroke-width="3"/><circle cx="192" cy="190" r="20"'+ac+'/><path d="M192 190v-15" stroke="#fff" stroke-width="3"/>'+circ(240,190,20,'#2b2333')+'<path d="M240 190l11-11" stroke="#fff" stroke-width="3"/>'));
+    h='<rect x="30" y="6" width="240" height="288" rx="30" fill="#221f2d"/>'+circ(150,62,32,'#35313f')+circ(150,62,14,'#15131d');
+    for(i=0;i<2;i++)h+='<circle class="wring" cx="150" cy="190" r="88" fill="none" stroke-width="3" style="stroke:var(--accent);animation-delay:-'+(i*.75)+'s"/>';
+    h+=circ(150,190,86,'#35313f')+circ(150,190,72,'#15131d')+'<g class="cone">'+circ(150,190,56,'#2b2838')+'<circle cx="150" cy="190" r="30"'+ac+'/>'+circ(141,181,8,'#fff',' opacity=".35"')+'</g>';
+    vis('speaker',svg('0 0 300 300',h));
+    h='';for(i=0;i<60;i++){
+      var len=12+Math.round(32*Math.abs(Math.sin(i*2.3)*Math.cos(i*.7)));
+      h+='<g transform="rotate('+i*6+' 150 150)"><rect class="rb" x="147.5" y="'+(52-len)+'" width="5" height="'+len+'" rx="2.5" style="animation-delay:-'+((i*37%70)/100)+'s"/></g>';
+    }
+    vis('ring',svg('0 0 300 300',h)+'<div class="ctr">♪</div>');
+    var lv=[[60,30],[45,10],[30,5],[55,20],[15,0],[40,15],[70,25],[20,8],[65,35],[75,45]];
+    h='<div class="ledbox">';lv.forEach(function(v,i){h+='<u style="--a:'+Math.min(90,v[0]+10)+'%;--b:'+v[1]+'%;--t:'+(.35+(i*13%10)/20)+'s"></u>'});
+    vis('led',h+'</div>');
+  })();
   var look=read('melodiya.look');if(LOOKS.indexOf(look)<0)look='disk';
-  function showLook(){$('stage').setAttribute('data-look',look);$('lookI').innerHTML=LOOKI[look];$('lookBtn').setAttribute('aria-label','Görünüş: '+LOOKN[look]+'. Dəyişmək üçün toxunun')}
-  var lookTimer=0;
-  $('lookBtn').onclick=function(){
-    look=LOOKS[(LOOKS.indexOf(look)+1)%LOOKS.length];save('melodiya.look',look);showLook();
-    $('tip').textContent=LOOKN[look];$('tip').hidden=false;
-    clearTimeout(lookTimer);lookTimer=setTimeout(function(){$('tip').hidden=true},900);
-  };
+  function showLook(){$('stage').setAttribute('data-look',look);$('lookBtn').setAttribute('aria-label','Görünüş: '+LOOKN[look]+'. Dəyişmək üçün toxunun')}
+  $('lookI').innerHTML='<path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/>';
+  function openLooks(){
+    var box=$('looks');box.innerHTML='';
+    LOOKS.forEach(function(k){
+      var b=document.createElement('button');b.className='lk';b.dataset.k=k;b.setAttribute('aria-pressed',k===look);
+      var t=document.createElement('span');t.className='lkth';
+      if(k==='disk')t.innerHTML='<span class="tdisk"></span>';
+      else{
+        var c=$('stage').querySelector('.v'+k).cloneNode(true);
+        c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});
+        t.appendChild(c);
+      }
+      b.appendChild(t);b.appendChild(document.createTextNode(LOOKN[k]));box.appendChild(b);
+    });
+    $('lookSheet').hidden=false;
+    try{history.pushState({p:1,look:1},'','#player')}catch(e){}
+  }
+  function closeLooks(){
+    if($('lookSheet').hidden)return;
+    $('lookSheet').hidden=true;
+    if(history.state&&history.state.look)history.back();
+  }
+  $('lookBtn').onclick=openLooks;
+  $('lookSheet').addEventListener('click',function(e){
+    var b=e.target.closest('.lk');
+    if(b){look=b.dataset.k;save('melodiya.look',look);showLook();tapeText();progress();closeLooks()}
+    else if(e.target===$('lookSheet'))closeLooks();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLooks()});
   function cut(t,n){return t.length>n?t.slice(0,n-1).trim()+'…':t}
   function fitText(el,t,max){var n=t.length;el.textContent=t;while(n>4&&el.getComputedTextLength&&el.getComputedTextLength()>max){el.textContent=cut(t,--n)}}
   function tapeText(){fitText($('tapeT'),$('title').textContent,192);fitText($('tapeS'),$('sub').textContent,192)}
-  function tapeRolls(){
+  function progress(){
     var d=audio.duration,f=(!live&&d>0&&isFinite(d))?Math.min(1,audio.currentTime/d):.5;
     $('rollL').setAttribute('r',(40-14*f).toFixed(1));$('rollR').setAttribute('r',(26+14*f).toFixed(1));
+    var st=$('stage');
+    st.querySelector('.needle').setAttribute('transform','translate('+(f*76).toFixed(1)+' 0)');
+    var n=live?60:Math.round(f*60);
+    st.querySelectorAll('.rb').forEach(function(r,i){r.classList.toggle('on',i<n)});
   }
-  var tapeObs=new MutationObserver(tapeText);
+  function ringCover(){
+    var c=$('stage').querySelector('.vring .ctr');
+    c.textContent=$('artL').textContent;c.style.background=$('art').style.getPropertyValue('--artbg');
+  }
+  var tapeObs=new MutationObserver(function(){tapeText();ringCover()});
   [$('title'),$('sub')].forEach(function(el){tapeObs.observe(el,{childList:true,characterData:true,subtree:true})});
-  ['timeupdate','loadedmetadata','emptied'].forEach(function(ev){audio.addEventListener(ev,tapeRolls)});
-  $('lookBtn').addEventListener('click',tapeText);
+  ['timeupdate','loadedmetadata','emptied'].forEach(function(ev){audio.addEventListener(ev,progress)});
   if(window.ResizeObserver)new ResizeObserver(tapeText).observe($('stage'));
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tapeText);
-  showLook();tapeText();
+  showLook();tapeText();ringCover();progress();
 
   render();
   openDB().then(function(d){db=d;return dbAll()}).then(function(recs){

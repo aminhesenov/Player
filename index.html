@@ -663,7 +663,7 @@ body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
   audio.addEventListener('ended',function(){
     if(repeat===2){audio.currentTime=0;audio.play();return}
     var last=order.indexOf(idx)===order.length-1;
-    if(last&&repeat===0){audio.pause();return}
+    if(last&&repeat===0){audio.pause();if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';return}
     step(1);
   });
   $('seek').addEventListener('input',function(){setRange(this);if(audio.duration)audio.currentTime=this.value/1000*audio.duration});
@@ -714,7 +714,8 @@ body.car,body.car *{touch-action:none;-webkit-user-select:none;user-select:none}
     act('seekforward',function(d){audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+((d&&d.seekOffset)||10));updatePos(true)});
     act('seekto',function(d){if(d&&typeof d.seekTime==='number'){audio.currentTime=d.seekTime;updatePos(true)}});
     audio.addEventListener('play',function(){navigator.mediaSession.playbackState='playing';updatePos(true)});
-    audio.addEventListener('pause',function(){navigator.mediaSession.playbackState='paused';updatePos(true)});
+    // mahnı bitib növbətisinə keçəndə "dayandı" bildirmirik: kilidli ekranda telefon arxa fonu bağlaya bilər
+    audio.addEventListener('pause',function(){if(audio.ended)return;navigator.mediaSession.playbackState='paused';updatePos(true)});
     audio.addEventListener('loadedmetadata',function(){updatePos(true)});
     audio.addEventListener('seeked',function(){updatePos(true)});
     audio.addEventListener('timeupdate',function(){updatePos(false)});

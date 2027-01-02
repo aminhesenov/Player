@@ -575,7 +575,7 @@ body.pl .num .eqs i{animation:bounce .8s ease-in-out infinite alternate}
     <div class="stick">
     <div class="lhead"><h2>Melodiya</h2><div class="qact"><button id="qEdit">Düzəlt</button><button id="clear" hidden>Hamısını sil</button></div><button class="gear" id="gearBtn" aria-label="Parametrlər"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.5.5 0 00.12-.61l-1.92-3.32a.5.5 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.49.49 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 00-.59.22L2.74 8.87a.49.49 0 00.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 00-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/></svg></button><button class="circ" id="lAdd" aria-label="Mahnı əlavə et"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg></button></div>
     <div class="qh"><div class="tabs" id="tabs"><button class="tab on" data-tab="all">Hamısı <span id="cAll">0</span></button><button class="tab" data-tab="fav">Sevimlilər <span id="cFav">0</span></button><button class="tab" data-tab="radio">Radio</button><button class="tab" data-tab="pl">Siyahılar</button></div></div>
-    <div class="qtools"><input type="search" id="q" placeholder="Mahnı axtar" aria-label="Mahnı axtar"><select id="sort" aria-label="Sıralama"><option value="new">Ən yeni əlavə</option><option value="old">Ən köhnə əlavə</option><option value="az">A → Z</option><option value="za">Z → A</option></select></div>
+    <div class="qtools"><input type="search" id="q" placeholder="Mahnı axtar" aria-label="Mahnı axtar"><select id="sort" aria-label="Sıralama"><option value="new">Yeni endirilən</option><option value="old">Köhnə endirilən</option><option value="az">A → Z</option><option value="za">Z → A</option></select></div>
     </div>
     <div id="list"></div>
   </div>
@@ -690,7 +690,7 @@ body.pl .num .eqs i{animation:bounce .8s ease-in-out infinite alternate}
   function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
 
   function addTrack(rec){
-    var m=split(rec.name),t={id:rec.id,title:m.title,artist:m.artist,url:URL.createObjectURL(rec.blob),dur:0,added:rec.added||0};
+    var m=split(rec.name),t={id:rec.id,title:m.title,artist:m.artist,url:URL.createObjectURL(rec.blob),dur:0,added:rec.added||0,date:(rec.blob&&rec.blob.lastModified)||rec.added||0};
     tracks.push(t);
     var a=new Audio();a.preload='metadata';a.src=t.url;
     a.onloadedmetadata=function(){t.dur=a.duration;render()};
@@ -883,8 +883,9 @@ body.pl .num .eqs i{animation:bounce .8s ease-in-out infinite alternate}
     tracks.sort(function(a,b){
       if(sortMode==='az')return azCompare(a.title,b.title);
       if(sortMode==='za')return azCompare(b.title,a.title);
-      if(sortMode==='old')return a.added-b.added;
-      return b.added-a.added;
+      // date: faylın öz tarixi (endirildiyi vaxt); eyni olsa, tətbiqə əlavə vaxtı
+      if(sortMode==='old')return a.date-b.date||a.added-b.added;
+      return b.date-a.date||b.added-a.added;
     });
     idx=-1;
     if(cid!==null)for(var i=0;i<tracks.length;i++){if(tracks[i].id===cid){idx=i;break}}
